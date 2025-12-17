@@ -1,0 +1,464 @@
+/* src/app/globals.css */
+
+/* --- Tailwind Imports and Variable Setup --- */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* @theme inline block and :root blocks from your working version go here */
+/* ... (Keeping your original color variable definitions and @layer base resets) ... */
+
+/* --- Custom Variables for Manga Theme (Simplified for pure CSS use) --- */
+:root {
+  /* ... KEEP ALL YOUR SHADCN/OKLCH VARIABLES HERE ... */
+
+  /* PURE CSS Fallback for Manga Theme colors using standard hex/rgb */
+  --ink-rgb: 18, 20, 31;      /* #12141f (Black/Ink) */
+  --orange-rgb: 255, 179, 71; /* #ffb347 (Bakugo Orange) */
+  --green-rgb: 46, 204, 113;  /* #2ecc71 (Deku Green) */
+  --purple-rgb: 138, 43, 226; /* #8A2BE2 (New Accent: Blue Violet/Urple) */
+  --panel-border-width: 6px; 
+}
+
+
+/* ------------------------------
+   GLOBAL RESET + BASE 
+--------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background: #fdf7f7;
+  color: #12141f;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ------------------------------
+   COLOR PALETTE (Update simple hex variables for consistency)
+--------------------------------*/
+:root {
+  --ink: #12141f;
+  --purple: #8A2BE2; /* NEW PURPLE ACCENT */
+  --orange: #ffb347;
+  --green: #2ecc71;
+  --paper: #fdf7f7;
+  --panel-border: 4px solid #12141f;
+}
+
+/* ------------------------------
+   TOP TAPE STRIP 
+--------------------------------*/
+.top-tape {
+  width: 100%;
+  background: var(--ink);
+  color: white;
+  font-size: 0.75rem;
+  padding: 4px 0;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* ------------------------------
+   SITE WRAPPER (This class should ideally be removed from layout.tsx)
+--------------------------------*/
+.site-wrapper {
+  padding: 2rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ------------------------------
+   FOOTER (The Heart icon color must be updated in JSX, but CSS stays clean)
+--------------------------------*/
+.site-footer {
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 4rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* ------------------------------
+   PAGE FRAME (MANGA PANEL) - PADDING UPGRADED!
+--------------------------------*/
+.page-frame {
+  /* Using aggressive custom border/shadows */
+  border: var(--panel-border-width, 6px) solid var(--ink); 
+  /* UPGRADED PADDING: 3rem default, 5rem on MD */
+  padding: 3rem; /* WAS 2rem, NOW 3rem */
+  background: white;
+  /* Aggressive Manga Box Shadow */
+  box-shadow: 10px 10px 0px var(--ink), 
+              20px 20px 0px rgba(var(--orange-rgb), 0.5); 
+  position: relative;
+  /* Subtle Rotation */
+  transform: rotate(-0.5deg); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-top: 2rem; 
+  margin-bottom: 2rem;
+}
+
+/* RESPONSIVE PADDING INCREASE */
+@media (min-width: 768px) {
+    .page-frame {
+        padding: 5rem; /* WAS 2rem, NOW 5rem on desktop/tablet */
+    }
+}
+
+
+
+/* ------------------------------
+   HERO SECTION (No changes needed)
+--------------------------------*/
+.hero-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-left {
+  flex: 1;
+  min-width: 300px;
+}
+
+.hero-right {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-card {
+  border: var(--panel-border);
+  padding: 1.5rem;
+  background: white;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  margin-top: 0.25rem;
+  opacity: 0.8;
+}
+
+.hero-tagline {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+/* --- NEW: TEXT SHADOWS FOR BAKUDEKU/URPLE --- */
+.shadow-text-orange {
+    text-shadow: 6px 6px 0px rgb(var(--ink-rgb)), 
+                 10px 10px 0px rgb(var(--green-rgb), 0.8), 
+                 14px 14px 0px rgb(var(--purple-rgb), 0.6); /* Purple accent */
+}
+
+.shadow-text-green {
+    text-shadow: 6px 6px 0px rgb(var(--ink-rgb)), 
+                 10px 10px 0px rgb(var(--orange-rgb), 0.8), 
+                 14px 14px 0px rgb(var(--purple-rgb), 0.6); /* Purple accent */
+}
+
+
+/* ------------------------------
+   SHOUT BUBBLE - NOW PURPLE
+--------------------------------*/
+.shout-bubble {
+  display: inline-block;
+  background: var(--purple); /* CHANGED FROM PINK */
+  color: white;
+  padding: 0.5rem 1rem;
+  margin-top: 1rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-3deg);
+  font-weight: 900;
+  animation: jitter 0.5s infinite alternate; /* Using the safer, slower 0.5s */
+}
+
+/* ------------------------------
+   STAT BARS (Renamed bar-pink to bar-purple)
+--------------------------------*/
+.hero-stats {
+  margin-top: 1.5rem;
+}
+
+.stat {
+  margin-bottom: 0.75rem;
+}
+
+.stat span {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bar {
+  height: 10px;
+  border: var(--panel-border);
+  margin-top: 4px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.bar-purple { /* RENAMED FROM BAR-PINK */
+  background: var(--purple);
+  width: 95%; /* Example width, adjust as needed */
+}
+
+.bar-orange {
+  background: var(--orange);
+  width: 85%;
+}
+
+.bar-green {
+  background: var(--green);
+  width: 90%;
+}
+
+/* ------------------------------
+   HERO IMAGE FRAME (No changes needed)
+--------------------------------*/
+.hero-image-frame {
+  border: var(--panel-border);
+  padding: 1rem;
+  background: white;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ------------------------------
+   OPENING CREDITS STRIP (No changes needed)
+--------------------------------*/
+.credits-strip {
+  margin: 3rem 0;
+  overflow: hidden;
+  border-top: var(--panel-border);
+  border-bottom: var(--panel-border);
+  background: #fff;
+}
+
+.credits-track {
+  display: flex;
+  gap: 3rem;
+  padding: 1rem 0;
+  animation: scrollCredits 18s linear infinite;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* ------------------------------
+   PANEL GRID - HOVER SHADOW UPDATED
+--------------------------------*/
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.panel-card {
+  border: var(--panel-border);
+  padding: 1.5rem;
+  background: white;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panel-card:hover {
+  /* Aggressive Hover Effect - Layered shadow now uses Purple */
+  transform: translate(-6px, -6px) rotate(1deg);
+  box-shadow: 12px 12px 0 var(--ink), 
+              18px 18px 0 rgba(var(--purple-rgb), 0.5); /* CHANGED FROM ORANGE TO PURPLE */
+}
+
+.panel-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ------------------------------
+   EPISODE PREVIEW FOOTER (No changes needed)
+--------------------------------*/
+.episode-preview {
+  margin-top: 4rem;
+  padding: 1rem;
+  border-top: var(--panel-border);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ------------------------------
+   RESPONSIVE (No changes needed)
+--------------------------------*/
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .credits-track {
+    font-size: 1rem;
+  }
+}
+
+/* ------------------------------
+   CUSTOM KEYFRAMES 
+--------------------------------*/
+@keyframes scrollCredits {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes jitter {
+  0% { transform: translate(0.5px, 0.5px) rotate(0deg); }
+  25% { transform: translate(-0.5px, 0px) rotate(-0.3deg); }
+  50% { transform: translate(0px, 0.5px) rotate(0.3deg); }
+  75% { transform: translate(0.5px, -0.5px) rotate(-0.1deg); }
+  100% { transform: translate(-0.5px, -0.5px) rotate(0deg); }
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(-5%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+.animate-bounce-slow {
+    animation: bounce-slow 1.5s infinite;
+}
+
+
+/* ------------------------------
+   HOMEPAGE HERO BREAKOUT (PLUS ULTRA CRAZY FIX)
+--------------------------------*/
+/* Target the .page-frame when it contains the homepage content */
+.page-frame:has(.homepage-hero-main) {
+    /* Set the background and border to match the page body, effectively making it "invisible" */
+    background: #fdf7f7; /* Use var(--paper) color */
+    border: none;
+    box-shadow: none;
+    transform: none; /* Remove the rotation */
+    padding: 0; /* Remove the aggressive padding */
+    
+    /* These negative margins make the entire frame take up the full available width 
+       of the outer container (max-w-7xl) before its padding kicks in. */
+    margin-left: -1rem; /* Adjust for outer px-4 */
+    margin-right: -1rem; /* Adjust for outer px-4 */
+    margin-top: 0; 
+    margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+    .page-frame:has(.homepage-hero-main) {
+        margin-left: -2rem; /* Adjust for outer md:px-8 (32px/16px = 2rem) */
+        margin-right: -2rem;
+    }
+}
+
+/* ------------------------------
+   NEW: MANGA SPEED LINES BACKGROUND
+--------------------------------*/
+.speed-lines-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 5; /* Below content, above image/overlay */
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(var(--ink-rgb), 0.1),
+        rgba(var(--ink-rgb), 0.1) 2px,
+        transparent 2px,
+        transparent 15px
+    );
+    opacity: 0.5;
+    mix-blend-overlay:var(--green);
+    animation: moveLines 10s linear infinite;
+}
+
+/* ------------------------------
+   NEW: TITLE JUMP ANIMATION
+--------------------------------*/
+@keyframes titleJump {
+    0%, 100% { 
+        transform: translate(0, 0) rotate(0deg); 
+    }
+    15% { 
+        transform: translate(2px, -3px) rotate(1deg); 
+    }
+    30% { 
+        transform: translate(-2px, 2px) rotate(-1deg); 
+    }
+    50% { 
+        transform: translate(1px, -1px) rotate(0.5deg); 
+    }
+    75% { 
+        transform: translate(-1px, 3px) rotate(-0.5deg); 
+    }
+}
+
+.animate-title-jump {
+    animation: titleJump 1.5s ease-in-out infinite alternate;
+}
+
+/* ------------------------------
+   NEW: BUTTON WARP EFFECT
+--------------------------------*/
+.btn-warp-hover {
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-warp-hover:hover {
+    box-shadow: 0 0 15px rgba(var(--orange-rgb), 0.8), 
+                0 0 30px rgba(var(--purple-rgb), 0.6);
+    transform: scale(1.05) skewX(-2deg);
+}
+/* Explosion pulse effect on hover */
+.btn-warp-hover:hover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 10%, transparent 60%);
+    animation: pulse 0.5s ease-out;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(0.5); }
+    100% { opacity: 0; transform: scale(3); }
+}
+
+/* New Keyframe for Speed Lines */
+@keyframes moveLines {
+    from { background-position: 0 0; }
+    to { background-position: 15px 15px; }
+}
